@@ -4,7 +4,6 @@ def parse_orders(lines):
     orders = []
 
     for line in lines:
-       
         parts = line.strip().split(",")
 
         if len(parts) != 4:
