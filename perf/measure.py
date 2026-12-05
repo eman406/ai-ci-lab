@@ -1,3 +1,4 @@
+
 import json
 import sys
 from time import perf_counter
@@ -10,15 +11,18 @@ SAMPLE = [
 ]
 
 times = []
+REPEATS = 1000
 
 for _ in range(200):
     start = perf_counter()
 
-    parse_orders(SAMPLE)
+    for _ in range(REPEATS):
+        parse_orders(SAMPLE)
 
     end = perf_counter()
 
-    times.append((end - start) * 1000)
+    average_ms = ((end - start) * 1000) / REPEATS
+    times.append(average_ms)
 
 times.sort()
 
@@ -32,5 +36,5 @@ result = {
 with open(sys.argv[1], "w") as file:
     json.dump(result, file, indent=4)
 
-print(f"p95 execution time: {p95:.4f} ms")
+print(f"p95 execution time: {p95:.6f} ms")
 print(f"Results saved to {sys.argv[1]}")
