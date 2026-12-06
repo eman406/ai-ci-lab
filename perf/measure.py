@@ -10,10 +10,15 @@ SAMPLE = [
     "2,book,2,12.00"
 ]
 
-times = []
-REPEATS = 1000
+# Warm up Python before measuring.
+for _ in range(20000):
+    parse_orders(SAMPLE)
 
-for _ in range(200):
+times = []
+REPEATS = 10000
+SAMPLES = 100
+
+for _ in range(SAMPLES):
     start = perf_counter()
 
     for _ in range(REPEATS):
