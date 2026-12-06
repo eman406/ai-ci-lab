@@ -1,3 +1,4 @@
+
 import os
 import subprocess
 
@@ -7,7 +8,9 @@ import pandas as pd
 FEATURES = [
     "files_changed",
     "lines_changed",
-    "deps_updated"
+    "deps_updated",
+    "test_duration_trend",
+    "author_recent_commits"
 ]
 
 
@@ -47,10 +50,16 @@ def diff_features(base):
         if filename == "requirements.txt" and added.isdigit():
             deps_updated += int(added)
 
+    # Temporary estimates for the two new features.
+    test_duration_trend = 0.5
+    author_recent_commits = 5
+
     return {
         "files_changed": files_changed,
         "lines_changed": lines_changed,
-        "deps_updated": deps_updated
+        "deps_updated": deps_updated,
+        "test_duration_trend": test_duration_trend,
+        "author_recent_commits": author_recent_commits
     }
 
 

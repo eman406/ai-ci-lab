@@ -13,7 +13,9 @@ from sklearn.metrics import (
 FEATURES = [
     "files_changed",
     "lines_changed",
-    "deps_updated"
+    "deps_updated",
+    "test_duration_trend",
+    "author_recent_commits"
 ]
 
 df = pd.read_csv("ml/build_history.csv")
