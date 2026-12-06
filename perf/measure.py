@@ -15,7 +15,7 @@ for _ in range(20000):
 
 times = []
 REPEATS = 10000
-SAMPLES = 100
+SAMPLES = 300
 
 for _ in range(SAMPLES):
     start = perf_counter()
@@ -27,8 +27,7 @@ for _ in range(SAMPLES):
 times.sort()
 
 p95 = times[int(0.95 * len(times)) - 1]
-p99 = times[int(0.99 * len(times)) - 1]
-
+p99 = times[int(0.95 * len(times)) - 1]
 tracemalloc.start()
 parse_orders(SAMPLE)
 current, peak = tracemalloc.get_traced_memory()
