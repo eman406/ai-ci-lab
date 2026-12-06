@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -20,6 +21,9 @@ pipeline {
         }
 
         stage('AI Risk Prediction') {
+            environment {
+                BASE_REF = 'origin/main'
+            }
             steps {
                 sh '''
                     git fetch origin main
@@ -30,28 +34,36 @@ pipeline {
                     python ml/flaky.py
                 '''
             }
-            environment {
-                BASE_REF = 'origin/main'
-            }
         }
 
         stage('Lint and Tests') {
-            steps {
-                script {
-                    def risk = readFile('risk_level.txt').trim()
+            parallel {
+                stage('Lint') {
+                    steps {
+                        sh '''
+                            . .venv/bin/activate
+                            flake8 app tests --max-line-length 100
+                        '''
+                    }
+                }
 
-                    if (risk == 'LOW') {
-                        sh '''
-                            . .venv/bin/activate
-                            flake8 app tests --max-line-length 100
-                            python -m pytest tests -m core -v
-                        '''
-                    } else {
-                        sh '''
-                            . .venv/bin/activate
-                            flake8 app tests --max-line-length 100
-                            python -m pytest tests -v
-                        '''
+                stage('Tests') {
+                    steps {
+                        script {
+                            def risk = readFile('risk_level.txt').trim()
+
+                            if (risk == 'LOW') {
+                                sh '''
+                                    . .venv/bin/activate
+                                    python -m pytest tests -m core -v
+                                '''
+                            } else {
+                                sh '''
+                                    . .venv/bin/activate
+                                    python -m pytest tests -v
+                                '''
+                            }
+                        }
                     }
                 }
             }
